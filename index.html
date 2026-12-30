@@ -13,8 +13,8 @@
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: radial-gradient(90rem 40rem at 50% -14rem, #1d3f9c 0, #0a1230 45%, var(--nuit) 80%) no-repeat var(--nuit); color: var(--texte); font: 600 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Thai", "Noto Sans Devanagari", sans-serif; }
-.page { max-width: 44rem; margin: 0 auto; padding: max(1.5rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) 4rem max(1.25rem, env(safe-area-inset-left)); }
-header { display: flex; align-items: center; gap: 1rem; }
+.page { max-width: 44rem; margin: 0 auto; padding: max(1.5rem, env(safe-area-inset-top)) max(min(1.25rem, 7vw), env(safe-area-inset-right)) 4rem max(min(1.25rem, 7vw), env(safe-area-inset-left)); }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
 header img { width: 4.5rem; height: 4.5rem; border-radius: 1rem; }
 .marque { font: 400 2.75rem/1 "Titres", system-ui, sans-serif; letter-spacing: .01em; color: var(--jaune); }
 nav { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0 2rem; }
@@ -24,12 +24,13 @@ h1 { font: 400 2.75rem/1.05 "Titres", system-ui, sans-serif; text-wrap: balance;
 h2 { font: 400 2.125rem/1.1 "Titres", system-ui, sans-serif; text-wrap: balance; margin: 2.75rem 0 .75rem; }
 :is([lang="th"], [lang="hi"]) :is(h1, h2) { font: 800 1.625rem/1.35 system-ui, sans-serif; }
 .etapes { list-style: none; counter-reset: etape; margin: 0 0 1.75rem; padding: 0; display: grid; gap: 1.25rem; }
-.etapes li { counter-increment: etape; display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); gap: .5rem .875rem; align-items: center; }
+.etapes li { counter-increment: etape; display: grid; grid-template-columns: min(2.75rem, 14vw) minmax(0, 1fr); gap: .5rem min(.875rem, 4vw); align-items: center; }
 .etapes li::before { content: counter(etape); font: 400 2.75rem/1 "Titres", system-ui, sans-serif; color: var(--jaune); text-align: center; }
 .etapes p { grid-column: 2; color: var(--doux); }
-.ailleurs { display: none; margin: 0 0 1.75rem; padding: 1.125rem; border-radius: 1.25rem; background: var(--panneau); }
+.ailleurs { margin: 0 0 1.75rem; padding: 1.125rem; border-radius: 1.25rem; background: var(--panneau); }
 .ailleurs p { margin-top: .75rem; }
-.integre .ailleurs { display: block; }
+.ailleurs, .pomme, .integre .ailleurs ~ *, .apple .pomme ~ * { display: none; }
+.integre .ailleurs, .apple .pomme { display: block; }
 .bouton { display: flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: .625rem 1.25rem; border-radius: 1.625rem; background: var(--jaune); color: #1a1300; font-weight: 800; font-size: 1.125rem; line-height: 1.25; text-align: center; text-decoration: none; }
 h3 { font-size: 1.0625rem; font-weight: 800; margin: 0 0 .25rem; }
 p { margin: 0; overflow-wrap: anywhere; }
@@ -283,6 +284,8 @@ article + article { margin-top: 5rem; }
   racine.classList.add('js');
   // Ouverte dans une application Android comme Instagram.
   if (/Android/.test(navigator.userAgent) && /; wv\)|Instagram|FBA[NV]|TikTok|musical_ly|Bytedance|Snapchat/.test(navigator.userAgent)) racine.classList.add('integre');
+  // Un iPhone ne peut pas installer la version Android. En « version pour ordinateur », il se dit Macintosh.
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) racine.classList.add('apple');
   function connue(l) { return document.getElementById(l) && l.length === 2 ? l : ''; }
   function montrer(l) {
     articles.forEach(function (a) { a.classList.toggle('actif', a.id === l); });
