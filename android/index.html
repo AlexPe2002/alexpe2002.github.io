@@ -33,6 +33,8 @@ h2 { font: 400 2.125rem/1.1 "Titres", system-ui, sans-serif; text-wrap: balance;
 .ailleurs, .pomme, .integre .ailleurs ~ *, .apple .pomme ~ * { display: none; }
 .integre .ailleurs, .apple .pomme { display: block; }
 .bouton { display: flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: .625rem 1.25rem; border-radius: 1.625rem; background: var(--jaune); color: #1a1300; font-weight: 800; font-size: 1.125rem; line-height: 1.25; text-align: center; text-decoration: none; }
+.second { width: 100%; margin-top: 1rem; border: 2px solid var(--jaune); background: none; color: var(--jaune); font-family: inherit; cursor: pointer; }
+.adresse { text-align: center; -webkit-user-select: all; user-select: all; }
 h3 { font-size: 1.0625rem; font-weight: 800; margin: 0 0 .25rem; }
 p { margin: 0; overflow-wrap: anywhere; }
 .intro { font-size: 1.125rem; margin-bottom: 1.25rem; }
@@ -42,7 +44,7 @@ p { margin: 0; overflow-wrap: anywhere; }
 .liste p { color: var(--doux); }
 strong { color: var(--texte); font-weight: 800; }
 a { color: var(--cyan); }
-a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+:is(a, button):focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
 article + article { margin-top: 5rem; }
 .js article { display: none; }
 .js article.actif { display: block; }
@@ -59,7 +61,7 @@ article + article { margin-top: 5rem; }
 <h1>Teste RepZuki sur Android</h1>
 <p class="intro pomme">Ce test est réservé aux téléphones Android. Si tu en as un, ouvre cette page dessus.</p>
 <p class="intro">Des défis de sport en rythme, avant tout le monde. C’est gratuit, et réservé aux 18 ans et plus. Garde le même compte Google du début à la fin : celui de ton téléphone.</p>
-<div class="ailleurs"><a class="bouton" href="intent://alexpe2002.github.io/android/#Intent;scheme=https;package=com.android.chrome;end">Ouvrir dans Chrome</a><p>Google peut bloquer la connexion ici. Le bouton ne marche pas ? Touche ⋮ en haut, puis ouvre la page dans ton navigateur.</p></div>
+<div class="ailleurs"><a class="bouton" href="intent://alexpe2002.github.io/android/#Intent;scheme=https;package=com.android.chrome;end">Ouvrir dans Chrome</a><p>Google peut bloquer la connexion ici. Une erreur, ou rien ne se passe ? Reviens ici, copie ce lien et colle-le dans Chrome.</p><button class="bouton second" type="button" data-copier="https://alexpe2002.github.io/android/" data-copie="Lien copié ✓">Copier le lien</button><p class="adresse">alexpe2002.github.io/android</p></div>
 <ol class="etapes">
 <li><a class="bouton" href="https://groups.google.com/g/repzuki-testeurs">Rejoindre le groupe</a><p>Une page Google s’ouvre. Touche « Rejoindre le groupe », confirme, puis reviens ici. Pas de bouton ? Touche d’abord « Connexion ».</p></li>
 <li><a class="bouton" href="https://play.google.com/apps/testing/app.repzuki">Devenir testeur</a><p>Accepte, puis reviens ici. Ça ne marche pas ? Vérifie que c’est le même compte Google, puis réessaie dans quelques minutes.</p></li>
@@ -72,7 +74,7 @@ article + article { margin-top: 5rem; }
 <h1>Test RepZuki on Android</h1>
 <p class="intro pomme">This test is for Android phones only. If you have one, open this page on it.</p>
 <p class="intro">Workout challenges to the beat, before anyone else. It’s free. You must be 18 or older. Use the same Google account from start to finish: the one on your phone.</p>
-<div class="ailleurs"><a class="bouton" href="intent://alexpe2002.github.io/android/#Intent;scheme=https;package=com.android.chrome;end">Open in Chrome</a><p>Google may block sign-in here. Button not working? Tap ⋮ at the top, then open the page in your browser.</p></div>
+<div class="ailleurs"><a class="bouton" href="intent://alexpe2002.github.io/android/#Intent;scheme=https;package=com.android.chrome;end">Open in Chrome</a><p>Google may block sign-in here. An error, or nothing happens? Come back here, copy this link and paste it in Chrome.</p><button class="bouton second" type="button" data-copier="https://alexpe2002.github.io/android/" data-copie="Link copied ✓">Copy the link</button><p class="adresse">alexpe2002.github.io/android</p></div>
 <ol class="etapes">
 <li><a class="bouton" href="https://groups.google.com/g/repzuki-testeurs">Join the group</a><p>A Google page opens. Tap “Join group”, confirm, then come back here. No button? Tap “Sign in” first.</p></li>
 <li><a class="bouton" href="https://play.google.com/apps/testing/app.repzuki">Become a tester</a><p>Accept, then come back here. Not working? Check that it’s the same Google account, then try again in a few minutes.</p></li>
@@ -85,7 +87,7 @@ article + article { margin-top: 5rem; }
 <h1>Prueba RepZuki en Android</h1>
 <p class="intro pomme">Esta prueba es solo para teléfonos Android. Si tienes uno, abre esta página en él.</p>
 <p class="intro">Retos de ejercicio al ritmo de la música, antes que nadie. Es gratis y solo para mayores de 18 años. Usa la misma cuenta de Google de principio a fin: la de tu teléfono.</p>
-<div class="ailleurs"><a class="bouton" href="intent://alexpe2002.github.io/android/#Intent;scheme=https;package=com.android.chrome;end">Abrir en Chrome</a><p>Google puede bloquear el inicio de sesión aquí. ¿El botón no funciona? Toca ⋮ arriba y abre la página en tu navegador.</p></div>
+<div class="ailleurs"><a class="bouton" href="intent://alexpe2002.github.io/android/#Intent;scheme=https;package=com.android.chrome;end">Abrir en Chrome</a><p>Google puede bloquear el inicio de sesión aquí. ¿Sale un error o no pasa nada? Vuelve aquí, copia este enlace y pégalo en Chrome.</p><button class="bouton second" type="button" data-copier="https://alexpe2002.github.io/android/" data-copie="Enlace copiado ✓">Copiar el enlace</button><p class="adresse">alexpe2002.github.io/android</p></div>
 <ol class="etapes">
 <li><a class="bouton" href="https://groups.google.com/g/repzuki-testeurs">Unirme al grupo</a><p>Se abre una página de Google. Toca “Unirse al grupo”, confirma y vuelve aquí. ¿No hay botón? Primero inicia sesión.</p></li>
 <li><a class="bouton" href="https://play.google.com/apps/testing/app.repzuki">Ser tester</a><p>Acepta y vuelve aquí. ¿No funciona? Verifica que sea la misma cuenta de Google e inténtalo de nuevo en unos minutos.</p></li>
@@ -98,7 +100,7 @@ article + article { margin-top: 5rem; }
 <h1>Uji RepZuki di Android</h1>
 <p class="intro pomme">Uji coba ini khusus untuk HP Android. Kalau kamu punya, buka halaman ini di HP itu.</p>
 <p class="intro">Tantangan olahraga mengikuti irama, sebelum yang lain. Gratis, khusus usia 18 tahun ke atas. Pakai akun Google yang sama dari awal sampai akhir: akun di HP-mu.</p>
-<div class="ailleurs"><a class="bouton" href="intent://alexpe2002.github.io/android/#Intent;scheme=https;package=com.android.chrome;end">Buka di Chrome</a><p>Google bisa memblokir login di sini. Tombolnya tidak berfungsi? Ketuk ⋮ di atas, lalu buka halaman ini di browser.</p></div>
+<div class="ailleurs"><a class="bouton" href="intent://alexpe2002.github.io/android/#Intent;scheme=https;package=com.android.chrome;end">Buka di Chrome</a><p>Google bisa memblokir login di sini. Muncul error atau tidak terjadi apa-apa? Kembali ke sini, salin link ini, lalu tempel di Chrome.</p><button class="bouton second" type="button" data-copier="https://alexpe2002.github.io/android/" data-copie="Link disalin ✓">Salin link</button><p class="adresse">alexpe2002.github.io/android</p></div>
 <ol class="etapes">
 <li><a class="bouton" href="https://groups.google.com/g/repzuki-testeurs">Gabung ke grup</a><p>Halaman Google terbuka. Ketuk “Gabung ke grup”, konfirmasi, lalu kembali ke sini. Tidak ada tombolnya? Ketuk “Login” dulu.</p></li>
 <li><a class="bouton" href="https://play.google.com/apps/testing/app.repzuki">Jadi penguji</a><p>Terima, lalu kembali ke sini. Tidak berhasil? Pastikan akun Google-nya sama, lalu coba lagi beberapa menit kemudian.</p></li>
@@ -111,7 +113,7 @@ article + article { margin-top: 5rem; }
 <h1>ทดสอบ RepZuki บน Android</h1>
 <p class="intro pomme">การทดสอบนี้สำหรับโทรศัพท์ Android เท่านั้น ถ้าคุณมี ให้เปิดหน้านี้บนเครื่องนั้น</p>
 <p class="intro">ชาเลนจ์ออกกำลังกายตามจังหวะ เล่นก่อนใคร ฟรี ต้องมีอายุ 18 ปีขึ้นไป ใช้บัญชี Google เดียวกันตั้งแต่ต้นจนจบ คือบัญชีในโทรศัพท์ของคุณ</p>
-<div class="ailleurs"><a class="bouton" href="intent://alexpe2002.github.io/android/#Intent;scheme=https;package=com.android.chrome;end">เปิดใน Chrome</a><p>Google อาจบล็อกการลงชื่อเข้าใช้ที่นี่ ปุ่มใช้ไม่ได้ใช่ไหม แตะ ⋮ ด้านบน แล้วเปิดหน้านี้ในเบราว์เซอร์</p></div>
+<div class="ailleurs"><a class="bouton" href="intent://alexpe2002.github.io/android/#Intent;scheme=https;package=com.android.chrome;end">เปิดใน Chrome</a><p>Google อาจบล็อกการลงชื่อเข้าใช้ที่นี่ ขึ้นข้อผิดพลาดหรือกดแล้วไม่มีอะไรเกิดขึ้นใช่ไหม กลับมาที่นี่ คัดลอกลิงก์นี้ แล้ววางใน Chrome</p><button class="bouton second" type="button" data-copier="https://alexpe2002.github.io/android/" data-copie="คัดลอกลิงก์แล้ว ✓">คัดลอกลิงก์</button><p class="adresse">alexpe2002.github.io/android</p></div>
 <ol class="etapes">
 <li><a class="bouton" href="https://groups.google.com/g/repzuki-testeurs">เข้าร่วมกลุ่ม</a><p>หน้า Google จะเปิดขึ้น แตะ “เข้าร่วมกลุ่ม” แล้วยืนยัน จากนั้นกลับมาที่นี่ ไม่เห็นปุ่มใช่ไหม แตะ “เข้าสู่ระบบ” ก่อน</p></li>
 <li><a class="bouton" href="https://play.google.com/apps/testing/app.repzuki">ร่วมเป็นผู้ทดสอบ</a><p>กดยอมรับ จากนั้นกลับมาที่นี่ ใช้ไม่ได้ใช่ไหม ตรวจสอบว่าเป็นบัญชี Google เดียวกัน แล้วลองใหม่ในอีกไม่กี่นาที</p></li>
@@ -124,7 +126,7 @@ article + article { margin-top: 5rem; }
 <h1>Android पर RepZuki आज़माओ</h1>
 <p class="intro pomme">यह टेस्ट सिर्फ़ Android फ़ोन के लिए है। अगर तुम्हारे पास है, तो यह पेज उसी पर खोलो।</p>
 <p class="intro">बीट पर वर्कआउट चैलेंज, सबसे पहले। मुफ़्त है, और सिर्फ़ 18 साल या उससे ज़्यादा उम्र वालों के लिए। शुरू से आख़िर तक एक ही Google अकाउंट इस्तेमाल करो: वही जो तुम्हारे फ़ोन पर है।</p>
-<div class="ailleurs"><a class="bouton" href="intent://alexpe2002.github.io/android/#Intent;scheme=https;package=com.android.chrome;end">Chrome में खोलो</a><p>Google यहाँ साइन इन रोक सकता है। बटन काम नहीं कर रहा? ऊपर ⋮ दबाओ, फिर यह पेज अपने ब्राउज़र में खोलो।</p></div>
+<div class="ailleurs"><a class="bouton" href="intent://alexpe2002.github.io/android/#Intent;scheme=https;package=com.android.chrome;end">Chrome में खोलो</a><p>Google यहाँ साइन इन रोक सकता है। गड़बड़ी दिखे या कुछ न हो? यहाँ वापस आओ, यह लिंक कॉपी करो और Chrome में पेस्ट करो।</p><button class="bouton second" type="button" data-copier="https://alexpe2002.github.io/android/" data-copie="लिंक कॉपी हो गया ✓">लिंक कॉपी करो</button><p class="adresse">alexpe2002.github.io/android</p></div>
 <ol class="etapes">
 <li><a class="bouton" href="https://groups.google.com/g/repzuki-testeurs">ग्रुप जॉइन करो</a><p>Google का एक पेज खुलेगा। “ग्रुप में शामिल हों” दबाओ, कन्फ़र्म करो, फिर यहाँ वापस आओ। बटन नहीं दिख रहा? पहले “साइन इन करें” दबाओ।</p></li>
 <li><a class="bouton" href="https://play.google.com/apps/testing/app.repzuki">टेस्टर बनो</a><p>स्वीकार करो, फिर यहाँ वापस आओ। काम नहीं कर रहा? देखो कि Google अकाउंट वही है, फिर कुछ मिनट बाद कोशिश करो।</p></li>
@@ -164,6 +166,25 @@ article + article { margin-top: 5rem; }
   }
   addEventListener('hashchange', aller);
   aller();
+  // Copier l'adresse. L'ancienne méthode d'abord : un navigateur intégré peut refuser la nouvelle.
+  document.querySelectorAll('[data-copier]').forEach(function (b) {
+    var nom = b.textContent, adresse = b.nextElementSibling;
+    function copie() { b.textContent = b.dataset.copie; setTimeout(function () { b.textContent = nom; }, 4000); }
+    function choisir() { getSelection().selectAllChildren(adresse); }
+    b.addEventListener('click', function () {
+      var champ = document.createElement('textarea'), fait = false;
+      champ.value = b.dataset.copier;
+      champ.readOnly = true;
+      champ.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      b.after(champ);
+      champ.select();
+      try { fait = document.execCommand('copy'); } catch (e) { }
+      champ.remove();
+      if (fait) return copie();
+      if (!navigator.clipboard) return choisir();
+      navigator.clipboard.writeText(b.dataset.copier).then(copie, choisir);
+    });
+  });
   document.querySelectorAll('time').forEach(function (t) {
     try { t.textContent = new Date(t.dateTime + 'T12:00:00').toLocaleDateString(t.closest('article').lang, { dateStyle: 'long' }); } catch (e) { }
   });

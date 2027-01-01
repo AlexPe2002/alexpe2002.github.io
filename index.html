@@ -33,6 +33,8 @@ h2 { font: 400 2.125rem/1.1 "Titres", system-ui, sans-serif; text-wrap: balance;
 .ailleurs, .pomme, .integre .ailleurs ~ *, .apple .pomme ~ * { display: none; }
 .integre .ailleurs, .apple .pomme { display: block; }
 .bouton { display: flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: .625rem 1.25rem; border-radius: 1.625rem; background: var(--jaune); color: #1a1300; font-weight: 800; font-size: 1.125rem; line-height: 1.25; text-align: center; text-decoration: none; }
+.second { width: 100%; margin-top: 1rem; border: 2px solid var(--jaune); background: none; color: var(--jaune); font-family: inherit; cursor: pointer; }
+.adresse { text-align: center; -webkit-user-select: all; user-select: all; }
 h3 { font-size: 1.0625rem; font-weight: 800; margin: 0 0 .25rem; }
 p { margin: 0; overflow-wrap: anywhere; }
 .intro { font-size: 1.125rem; margin-bottom: 1.25rem; }
@@ -42,7 +44,7 @@ p { margin: 0; overflow-wrap: anywhere; }
 .liste p { color: var(--doux); }
 strong { color: var(--texte); font-weight: 800; }
 a { color: var(--cyan); }
-a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+:is(a, button):focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
 article + article { margin-top: 5rem; }
 .js article { display: none; }
 .js article.actif { display: block; }
@@ -308,6 +310,25 @@ article + article { margin-top: 5rem; }
   }
   addEventListener('hashchange', aller);
   aller();
+  // Copier l'adresse. L'ancienne méthode d'abord : un navigateur intégré peut refuser la nouvelle.
+  document.querySelectorAll('[data-copier]').forEach(function (b) {
+    var nom = b.textContent, adresse = b.nextElementSibling;
+    function copie() { b.textContent = b.dataset.copie; setTimeout(function () { b.textContent = nom; }, 4000); }
+    function choisir() { getSelection().selectAllChildren(adresse); }
+    b.addEventListener('click', function () {
+      var champ = document.createElement('textarea'), fait = false;
+      champ.value = b.dataset.copier;
+      champ.readOnly = true;
+      champ.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      b.after(champ);
+      champ.select();
+      try { fait = document.execCommand('copy'); } catch (e) { }
+      champ.remove();
+      if (fait) return copie();
+      if (!navigator.clipboard) return choisir();
+      navigator.clipboard.writeText(b.dataset.copier).then(copie, choisir);
+    });
+  });
   document.querySelectorAll('time').forEach(function (t) {
     try { t.textContent = new Date(t.dateTime + 'T12:00:00').toLocaleDateString(t.closest('article').lang, { dateStyle: 'long' }); } catch (e) { }
   });
