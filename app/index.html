@@ -151,7 +151,8 @@ footer a { display: inline-block; padding: .625rem .75rem; color: var(--cyan); }
   // Depuis juillet 2026, un lien vers l'App Store peut ne rien faire dans Instagram et Threads sur iPhone (docs/page_web.md).
   // Leur propre adresse ouvre le vrai navigateur, après une question au visiteur. Si rien ne s'ouvre, la touche
   // suivante essaie l'autre lien, et ainsi de suite. Une page qui a dormi est une page quittée : rien ne change.
-  var nom = /Instagram/.test(navigator.userAgent) ? 'instagram' : /Barcelona/.test(navigator.userAgent) ? 'barcelona' : '';
+  // Threads, qui s'appelle « Barcelona », se présente parfois aussi comme Instagram : il passe en premier.
+  var nom = /Barcelona/.test(navigator.userAgent) ? 'barcelona' : /Instagram/.test(navigator.userAgent) ? 'instagram' : '';
   if (nom && r.classList.contains('integre')) document.querySelectorAll('.iphone .telecharger, .iphone a.essai').forEach(function (a) {
     var direct = a.href, dehors = nom + '://extbrowser/?url=' + encodeURIComponent(direct), attente;
     a.href = dehors;
