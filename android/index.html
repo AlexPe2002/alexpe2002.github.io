@@ -32,6 +32,13 @@ h2 { font: 400 2.125rem/1.1 "Titres", system-ui, sans-serif; text-wrap: balance;
 .note { margin: 0 0 1.75rem; padding: 1rem 1.125rem; border: 1px solid var(--jaune); border-radius: 1.25rem; background: var(--panneau); }
 .ailleurs, .pomme, .integre .ailleurs ~ *, .apple .pomme ~ * { display: none; }
 .integre .ailleurs, .apple .pomme { display: block; }
+details { margin: 0 0 1.75rem; border: 1px solid var(--filet); border-radius: 1.25rem; background: var(--panneau); padding: 0 1.125rem; }
+summary { min-height: 3.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-weight: 800; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--jaune); font-size: 1.625rem; line-height: 1; }
+[open] > summary::after { content: "–"; }
+details > :not(summary) { margin-bottom: 1rem; }
+details > .bouton ~ p { color: var(--doux); }
 .bouton { display: flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: .625rem 1.25rem; border-radius: 1.625rem; background: var(--jaune); color: #1a1300; font-weight: 800; font-size: 1.125rem; line-height: 1.25; text-align: center; text-decoration: none; }
 .second { width: 100%; margin-top: 1rem; border: 2px solid var(--jaune); background: none; color: var(--jaune); font-family: inherit; cursor: pointer; }
 .adresse { text-align: center; -webkit-user-select: all; user-select: all; }
@@ -44,7 +51,7 @@ p { margin: 0; overflow-wrap: anywhere; }
 .liste p { color: var(--doux); }
 strong { color: var(--texte); font-weight: 800; }
 a { color: var(--cyan); }
-:is(a, button):focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+:is(a, button, summary):focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
 article + article { margin-top: 5rem; }
 .js article { display: none; }
 .js article.actif { display: block; }
@@ -67,7 +74,7 @@ article + article { margin-top: 5rem; }
 <li><a class="bouton" href="https://play.google.com/apps/testing/app.repzuki">Devenir testeur</a><p>Accepte, puis reviens ici. Ça ne marche pas ? Vérifie que c’est le même compte Google, puis réessaie dans quelques minutes.</p></li>
 <li><a class="bouton" href="https://play.google.com/store/apps/details?id=app.repzuki">Installer RepZuki</a><p>Le Play Store s’ouvre. Application introuvable ? Vérifie que c’est le même compte Google, puis réessaie dans quelques minutes.</p></li>
 </ol>
-<p class="intro">Reste inscrit, garde l’application et joue souvent jusqu’à la sortie, au moins 14 jours : Google en tient compte. Un bug, une idée ? Écris à <a href="mailto:perronalexandre06@gmail.com">perronalexandre06@gmail.com</a>.</p>
+<p class="intro">Reste inscrit, garde l’application et joue souvent jusqu’à la sortie, au moins 14 jours : Google en tient compte. Un bug, une idée ? Dis-le sur la page de RepZuki dans le Play Store, à « Rédiger des commentaires » : c’est privé. Ou écris à <a href="mailto:perronalexandre06@gmail.com">perronalexandre06@gmail.com</a>.</p>
 <p class="date">Ton adresse e-mail sert seulement à ce test. Tu peux quitter le groupe quand tu veux.</p>
 </article>
 <article id="en" lang="en">
@@ -80,7 +87,7 @@ article + article { margin-top: 5rem; }
 <li><a class="bouton" href="https://play.google.com/apps/testing/app.repzuki">Become a tester</a><p>Accept, then come back here. Not working? Check that it’s the same Google account, then try again in a few minutes.</p></li>
 <li><a class="bouton" href="https://play.google.com/store/apps/details?id=app.repzuki">Install RepZuki</a><p>The Play Store opens. App not found? Check that it’s the same Google account, then try again in a few minutes.</p></li>
 </ol>
-<p class="intro">Stay in the test, keep the app and play often until launch, for at least 14 days: Google takes this into account. A bug, an idea? Write to <a href="mailto:perronalexandre06@gmail.com">perronalexandre06@gmail.com</a>.</p>
+<p class="intro">Stay in the test, keep the app and play often until launch, for at least 14 days: Google takes this into account. A bug, an idea? Say it on RepZuki’s Play Store page, under “Write feedback”: it’s private. Or write to <a href="mailto:perronalexandre06@gmail.com">perronalexandre06@gmail.com</a>.</p>
 <p class="date">Your email address is only used for this test. You can leave the group whenever you like.</p>
 </article>
 <article id="es" lang="es">
@@ -93,7 +100,7 @@ article + article { margin-top: 5rem; }
 <li><a class="bouton" href="https://play.google.com/apps/testing/app.repzuki">Ser tester</a><p>Acepta y vuelve aquí. ¿No funciona? Verifica que sea la misma cuenta de Google e inténtalo de nuevo en unos minutos.</p></li>
 <li><a class="bouton" href="https://play.google.com/store/apps/details?id=app.repzuki">Instalar RepZuki</a><p>Se abre Play Store. ¿No aparece la app? Verifica que sea la misma cuenta de Google e inténtalo de nuevo en unos minutos.</p></li>
 </ol>
-<p class="intro">Sigue en la prueba, conserva la app y juega a menudo hasta el lanzamiento, al menos 14 días: Google lo tiene en cuenta. ¿Un error, una idea? Escribe a <a href="mailto:perronalexandre06@gmail.com">perronalexandre06@gmail.com</a>.</p>
+<p class="intro">Sigue en la prueba, conserva la app y juega a menudo hasta el lanzamiento, al menos 14 días: Google lo tiene en cuenta. ¿Un error, una idea? Cuéntalo en la página de RepZuki en Play Store, en “Escribir comentarios”: es privado. O escribe a <a href="mailto:perronalexandre06@gmail.com">perronalexandre06@gmail.com</a>.</p>
 <p class="date">Tu correo solo se usa para esta prueba. Puedes salir del grupo cuando quieras.</p>
 </article>
 <article id="id" lang="id">
@@ -106,7 +113,7 @@ article + article { margin-top: 5rem; }
 <li><a class="bouton" href="https://play.google.com/apps/testing/app.repzuki">Jadi penguji</a><p>Terima, lalu kembali ke sini. Tidak berhasil? Pastikan akun Google-nya sama, lalu coba lagi beberapa menit kemudian.</p></li>
 <li><a class="bouton" href="https://play.google.com/store/apps/details?id=app.repzuki">Instal RepZuki</a><p>Play Store terbuka. Aplikasinya tidak muncul? Pastikan akun Google-nya sama, lalu coba lagi beberapa menit kemudian.</p></li>
 </ol>
-<p class="intro">Tetap ikut uji coba, jangan hapus aplikasinya, dan sering-sering main sampai peluncuran, minimal 14 hari: Google menilai hal ini. Ada bug atau ide? Tulis ke <a href="mailto:perronalexandre06@gmail.com">perronalexandre06@gmail.com</a>.</p>
+<p class="intro">Tetap ikut uji coba, jangan hapus aplikasinya, dan sering-sering main sampai peluncuran, minimal 14 hari: Google menilai hal ini. Ada bug atau ide? Sampaikan di halaman RepZuki di Play Store, di “Tulis masukan”: hanya developer yang bisa membacanya. Atau tulis ke <a href="mailto:perronalexandre06@gmail.com">perronalexandre06@gmail.com</a>.</p>
 <p class="date">Alamat emailmu hanya dipakai untuk uji coba ini. Kamu bisa keluar dari grup kapan saja.</p>
 </article>
 <article id="th" lang="th">
@@ -119,7 +126,7 @@ article + article { margin-top: 5rem; }
 <li><a class="bouton" href="https://play.google.com/apps/testing/app.repzuki">ร่วมเป็นผู้ทดสอบ</a><p>กดยอมรับ จากนั้นกลับมาที่นี่ ใช้ไม่ได้ใช่ไหม ตรวจสอบว่าเป็นบัญชี Google เดียวกัน แล้วลองใหม่ในอีกไม่กี่นาที</p></li>
 <li><a class="bouton" href="https://play.google.com/store/apps/details?id=app.repzuki">ติดตั้ง RepZuki</a><p>Play Store จะเปิดขึ้น ไม่เจอแอปใช่ไหม ตรวจสอบว่าเป็นบัญชี Google เดียวกัน แล้วลองใหม่ในอีกไม่กี่นาที</p></li>
 </ol>
-<p class="intro">อยู่ในการทดสอบต่อไป เก็บแอปไว้ และเล่นให้บ่อยจนถึงวันเปิดตัว อย่างน้อย 14 วัน เพราะ Google ดูเรื่องนี้ด้วย เจอบั๊กหรืออยากแนะนำอะไร เขียนถึง <a href="mailto:perronalexandre06@gmail.com">perronalexandre06@gmail.com</a></p>
+<p class="intro">อยู่ในการทดสอบต่อไป เก็บแอปไว้ และเล่นให้บ่อยจนถึงวันเปิดตัว อย่างน้อย 14 วัน เพราะ Google ดูเรื่องนี้ด้วย เจอบั๊กหรืออยากแนะนำอะไร บอกได้ในหน้า RepZuki บน Play Store ที่ “เขียนความคิดเห็น” คนอื่นจะไม่เห็น หรือเขียนถึง <a href="mailto:perronalexandre06@gmail.com">perronalexandre06@gmail.com</a></p>
 <p class="date">ที่อยู่อีเมลของคุณใช้สำหรับการทดสอบนี้เท่านั้น ออกจากกลุ่มได้ทุกเมื่อ</p>
 </article>
 <article id="hi" lang="hi">
@@ -132,7 +139,7 @@ article + article { margin-top: 5rem; }
 <li><a class="bouton" href="https://play.google.com/apps/testing/app.repzuki">टेस्टर बनो</a><p>स्वीकार करो, फिर यहाँ वापस आओ। काम नहीं कर रहा? देखो कि Google अकाउंट वही है, फिर कुछ मिनट बाद कोशिश करो।</p></li>
 <li><a class="bouton" href="https://play.google.com/store/apps/details?id=app.repzuki">RepZuki इंस्टॉल करो</a><p>Play Store खुलेगा। ऐप नहीं दिख रहा? देखो कि Google अकाउंट वही है, फिर कुछ मिनट बाद कोशिश करो।</p></li>
 </ol>
-<p class="intro">लॉन्च तक, कम से कम 14 दिन, टेस्ट में बने रहो, ऐप मत हटाओ और अक्सर खेलो: Google यह देखता है। कोई गड़बड़ी या आइडिया? <a href="mailto:perronalexandre06@gmail.com">perronalexandre06@gmail.com</a> पर लिखो।</p>
+<p class="intro">लॉन्च तक, कम से कम 14 दिन, टेस्ट में बने रहो, ऐप मत हटाओ और अक्सर खेलो: Google यह देखता है। कोई गड़बड़ी या आइडिया? Play Store में RepZuki के पेज पर “सुझाव/राय दें या शिकायत करें” पर टैप करके लिखो: इसे सिर्फ़ डेवलपर पढ़ता है। या <a href="mailto:perronalexandre06@gmail.com">perronalexandre06@gmail.com</a> पर लिखो।</p>
 <p class="date">तुम्हारा ईमेल पता सिर्फ़ इस टेस्ट के लिए इस्तेमाल होता है। तुम जब चाहो ग्रुप छोड़ सकते हो।</p>
 </article>
 </main>
@@ -166,6 +173,10 @@ article + article { margin-top: 5rem; }
   }
   addEventListener('hashchange', aller);
   aller();
+  // Pas de fichier à télécharger là où l'application est fermée, d'après le fuseau horaire.
+  var fuseau = '';
+  try { fuseau = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { }
+  document.querySelectorAll('[data-fermes]').forEach(function (e) { if (e.dataset.fermes.split(' ').indexOf(fuseau) >= 0) e.remove(); });
   // Copier l'adresse. L'ancienne méthode d'abord : un navigateur intégré peut refuser la nouvelle.
   document.querySelectorAll('[data-copier]').forEach(function (b) {
     var nom = b.textContent, adresse = b.nextElementSibling;
